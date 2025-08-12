@@ -1,0 +1,266 @@
+# Atari Pong DQN Training Configuration
+# Multiple training profiles for different scenarios
+
+# Default profile - Full training
+default:
+  name: "Full Training"
+  total_timesteps: 1000000
+  exploration_steps: 10000
+  min_replay_size: 50000
+  
+  # Training frequency
+  train_frequency: 4  # Train every N environment steps
+  target_update_freq: 1000  # Update target network every N training steps
+  
+  # Evaluation and logging
+  eval_frequency: 50000  # Evaluate every N timesteps
+  eval_episodes: 10
+  log_frequency: 1000  # Log training stats every N training steps
+  
+  # Checkpointing
+  save_frequency: 50000  # Save model every N timesteps
+  checkpoint_frequency: 25000  # Save full checkpoint every N timesteps
+  
+  # Visualization
+  plot_update_frequency: 1000  # Update plots every N training steps
+  plot_save_frequency: 10000  # Save plot images every N timesteps
+  
+  # Performance milestones
+  milestones:
+    random_baseline: 10000      # Random exploration complete
+    ball_contact: 100000       # Agent occasionally hits ball
+    consistent_contact: 300000  # Consistent ball contact
+    winning_games: 500000      # Starting to win games
+    reliable_wins: 800000      # >70% win rate
+    optimal_play: 1000000      # >85% win rate
+  
+  # Expected performance thresholds (average reward over 100 episodes)
+  performance_thresholds:
+    poor: -20       # Random agent level
+    learning: -10   # Agent is learning
+    decent: 0       # Breaking even
+    good: 10        # Solid performance
+    excellent: 18   # Near human-level
+
+# Quick test profile for development
+test:
+  name: "Quick Test"
+  total_timesteps: 10000
+  exploration_steps: 1000
+  min_replay_size: 2000
+  
+  train_frequency: 4
+  target_update_freq: 500
+  
+  eval_frequency: 5000
+  eval_episodes: 3
+  log_frequency: 100
+  
+  save_frequency: 5000
+  checkpoint_frequency: 5000
+  
+  plot_update_frequency: 100
+  plot_save_frequency: 2000
+  
+  milestones:
+    random_baseline: 1000
+    basic_learning: 5000
+    test_complete: 10000
+  
+  performance_thresholds:
+    poor: -21
+    learning: -15
+    decent: -5
+
+# Development profile for iterative testing
+development:
+  name: "Development"
+  total_timesteps: 100000
+  exploration_steps: 5000
+  min_replay_size: 10000
+  
+  train_frequency: 4
+  target_update_freq: 1000
+  
+  eval_frequency: 20000
+  eval_episodes: 5
+  log_frequency: 500
+  
+  save_frequency: 20000
+  checkpoint_frequency: 10000
+  
+  plot_update_frequency: 500
+  plot_save_frequency: 5000
+  
+  milestones:
+    random_baseline: 5000
+    ball_contact: 30000
+    learning_progress: 60000
+    development_complete: 100000
+  
+  performance_thresholds:
+    poor: -20
+    learning: -12
+    decent: -3
+    good: 5
+
+# Fast training profile with reduced parameters
+fast:
+  name: "Fast Training" 
+  total_timesteps: 500000
+  exploration_steps: 5000
+  min_replay_size: 25000
+  
+  train_frequency: 2  # Train more frequently
+  target_update_freq: 500  # Update target more frequently
+  
+  eval_frequency: 25000
+  eval_episodes: 8
+  log_frequency: 250
+  
+  save_frequency: 25000
+  checkpoint_frequency: 12500
+  
+  plot_update_frequency: 250
+  plot_save_frequency: 5000
+  
+  milestones:
+    random_baseline: 5000
+    ball_contact: 50000
+    consistent_contact: 150000
+    winning_games: 250000
+    reliable_wins: 400000
+    fast_complete: 500000
+  
+  performance_thresholds:
+    poor: -20
+    learning: -10
+    decent: 0
+    good: 8
+    excellent: 15
+
+# Extended training for research purposes
+extended:
+  name: "Extended Training"
+  total_timesteps: 2000000
+  exploration_steps: 20000
+  min_replay_size: 100000
+  
+  train_frequency: 4
+  target_update_freq: 2000
+  
+  eval_frequency: 100000
+  eval_episodes: 20
+  log_frequency: 2000
+  
+  save_frequency: 100000
+  checkpoint_frequency: 50000
+  
+  plot_update_frequency: 2000
+  plot_save_frequency: 20000
+  
+  milestones:
+    random_baseline: 20000
+    ball_contact: 200000
+    consistent_contact: 600000
+    winning_games: 1000000
+    reliable_wins: 1600000
+    mastery: 2000000
+  
+  performance_thresholds:
+    poor: -20
+    learning: -10
+    decent: 0
+    good: 12
+    excellent: 20
+    mastery: 21  # Near perfect play
+
+# Hardware and system settings
+hardware:
+  # Memory settings
+  replay_buffer_size: 100000
+  batch_size: 32
+  pin_memory: false  # Set true for GPU with sufficient memory
+  num_workers: 0     # Keep 0 for Windows compatibility
+  
+  # GPU settings
+  use_cuda: true
+  gpu_memory_fraction: 0.8  # Fraction of GPU memory to use
+  
+  # Multiprocessing (Windows specific)
+  mp_start_method: "spawn"
+  
+  # Performance monitoring
+  memory_check_frequency: 10000  # Check memory usage every N steps
+  memory_warning_threshold: 0.9  # Warning when >90% memory used
+
+# Visualization settings
+visualization:
+  # Plot settings
+  plot_style: "seaborn-v0_8"  # Matplotlib style
+  figure_size: [15, 10]       # Figure size in inches
+  dpi: 100                    # Plot resolution
+  
+  # Dashboard layout
+  dashboard_refresh: 1.0      # Seconds between dashboard updates
+  max_points_displayed: 1000  # Max data points on plots
+  
+  # Colors
+  colors:
+    reward: "blue"
+    epsilon: "red"
+    loss: "orange"
+    q_value: "green"
+    milestone: "red"
+  
+  # TensorBoard settings
+  tensorboard_port: 6006
+  tensorboard_host: "localhost"
+
+# File and directory settings
+paths:
+  # Training outputs
+  logs_dir: "logs"
+  models_dir: "models"
+  videos_dir: "videos"
+  plots_dir: "plots"
+  tensorboard_dir: "logs/tensorboard"
+  
+  # Checkpoint files
+  checkpoint_prefix: "pong_dqn"
+  best_model_name: "best_model.pth"
+  final_model_name: "final_model.pth"
+  
+  # Log files
+  training_log: "training.log"
+  metrics_csv: "metrics.csv"
+  
+  # Plot files
+  training_curves: "training_curves.png"
+  performance_summary: "performance_summary.png"
+
+# Alert settings
+alerts:
+  # Performance alerts
+  new_best_reward: true       # Alert when new best average reward
+  milestone_reached: true     # Alert when milestone reached
+  training_complete: true     # Alert when training finishes
+  
+  # System alerts
+  memory_warning: true        # Alert on high memory usage
+  training_stuck: true        # Alert if no improvement for long time
+  
+  # Alert thresholds
+  stuck_threshold: 100000     # Steps without improvement = stuck
+  performance_window: 100     # Episodes to average for performance
+
+# Logging settings
+logging:
+  level: "INFO"              # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_logging: true
+  console_logging: true
+  
+  # Log rotation
+  max_log_size: 10485760     # 10MB
+  backup_count: 5

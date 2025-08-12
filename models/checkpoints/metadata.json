@@ -1,0 +1,33 @@
+{
+  "checkpoints": [
+    {
+      "path": "C:\\Users\\USER\\Music\\RL PONG MODEL\\atari_pong_dqn\\models\\checkpoints\\checkpoint_best_01000000_20250811_183442.pkl",
+      "step": 1000000,
+      "episode": 5235,
+      "timestamp": "2025-08-11T18:34:42.504900",
+      "size_mb": 34.02665328979492,
+      "type": "best",
+      "avg_reward": -21.0
+    },
+    {
+      "path": "C:\\Users\\USER\\Music\\RL PONG MODEL\\atari_pong_dqn\\models\\checkpoints\\checkpoint_regular_00010000_20250812_144645.pkl",
+      "step": 10000,
+      "episode": 43,
+      "timestamp": "2025-08-12T14:46:45.962856",
+      "size_mb": 12.876931190490723,
+      "type": "regular",
+      "avg_reward": -20.72093023255814
+    },
+    {
+      "path": "C:\\Users\\USER\\Music\\RL PONG MODEL\\atari_pong_dqn\\models\\checkpoints\\checkpoint_regular_00311252_20250812_152841.pkl",
+      "step": 311252,
+      "episode": 1111,
+      "timestamp": "2025-08-12T15:28:41.265960",
+      "size_mb": 28.01461410522461,
+      "type": "regular",
+      "avg_reward": -19.34
+    }
+  ],
+  "best_reward": -19.34,
+  "best_checkpoint": "C:\\Users\\USER\\Music\\RL PONG MODEL\\atari_pong_dqn\\models\\checkpoints\\checkpoint_regular_00311252_20250812_152841.pkl"
+}

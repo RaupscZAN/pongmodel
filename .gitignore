@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch
+*.pth
+*.pt
+
+# Logs and outputs
+logs/
+*.log
+runs/
+tb_logs/
+
+# Models and checkpoints (keep structure but ignore large files)
+models/*.pth
+models/*.pkl
+models/checkpoints/*.pkl
+models/checkpoints/*.pth
+
+# Videos and media
+videos/
+*.mp4
+*.avi
+*.gif
+
+# Data and statistics
+stats/*.json
+stats/*.csv
+evaluation_results/
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+diagnostic_report.json
